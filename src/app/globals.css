@@ -1,76 +1,135 @@
 @import "tailwindcss";
 
+/*
+ * 색은 앱(lib/core/shared/theme/app_colors.dart)과 같은 값을 쓴다.
+ * 예전 페이지가 쓰던 이름(brand-*, muted, border, background)은 새 값에 이어 둔다.
+ */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  --brand-primary: #4fbbf5; /* Main Parrot Blue */
-  --brand-secondary: #1b5999; /* Dark Navy (Eye/Details) */
-  --brand-accent: #8ed5f9; /* Light Blue (Belly) */
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --border: #e4e4e7;
+  --foreground: #111418;
+  --surface: #f7f8fa;
+  --surface-strong: #f0f2f5;
+  --text-2: #5b636e;
+  --text-3: #8c95a1;
+  --primary: #0064ff;
+  --primary-pressed: #0052d4;
+  --primary-soft: #e8f1ff;
+  --parrot: #4fbbf5;
+  --navy: #1b5999;
+  --highlight: #ef4444;
+  --border: rgba(17, 20, 24, 0.1);
   --radius: 1.25rem;
-  --container: 64rem; /* 1024px */
-}
-
-@theme inline {
-  --color-brand-primary: var(--brand-primary);
-  --color-brand-secondary: var(--brand-secondary);
-  --color-brand-accent: var(--brand-accent);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --radius: var(--radius);
-  --font-sans: var(--font-geist-sans);
+  --container: 72rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #09090b;
-    --foreground: #fafafa;
-    --muted: #18181b;
-    --muted-foreground: #a1a1aa;
-    --border: #27272a;
+    --background: #0d0f12;
+    --foreground: #f2f4f6;
+    --surface: #16191e;
+    --surface-strong: #1e232a;
+    --text-2: #a7b0bb;
+    --text-3: #7b8592;
+    --primary: #3d8bff;
+    --primary-pressed: #2f7af0;
+    --primary-soft: rgba(61, 139, 255, 0.14);
+    --border: rgba(255, 255, 255, 0.1);
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-primary: var(--primary);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary-soft: var(--primary-soft);
+  --color-parrot: var(--parrot);
+  --color-navy: var(--navy);
+  --color-highlight: var(--highlight);
+  --color-border: var(--border);
+
+  /* 예전 이름 */
+  --color-brand-primary: var(--primary);
+  --color-brand-secondary: var(--navy);
+  --color-brand-accent: var(--parrot);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--text-2);
+
+  --font-sans: var(--font-plex), "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  line-height: 1.6;
+  line-height: 1.65;
+  word-break: keep-all;
 }
 
-/* Common Layout Utilities */
-.page-container {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 1.5rem;
+/* components 층에 둬야 py-*, pt-* 같은 유틸리티가 이긴다.
+   층 밖에 두면 padding 줄임말이 모든 위아래 여백을 0으로 덮는다. */
+@layer components {
+  .page-container {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .page-container {
+      padding-inline: 2rem;
+    }
+  }
 }
 
-.section-spacing {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
-.card {
-  background: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2rem;
-  transition: all 0.3s ease;
+/* 모바일 메뉴: details 안의 summary 화살표를 숨긴다 */
+summary::-webkit-details-marker {
+  display: none;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--brand-primary);
+/* 예전 페이지가 쓰던 꾸밈. 새 틀로 옮기면 지운다. */
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: var(--primary);
+  }
+
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
-
-

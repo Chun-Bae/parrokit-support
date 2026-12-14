@@ -1,30 +1,57 @@
 import Link from "next/link";
 import Image from "next/image";
+import { APP_STORE_URL, NAV_LINKS } from "./site";
 
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/70 backdrop-blur-xl border-b border-border/60 transition-all">
-      <div className="page-container h-[4.5rem] flex items-center justify-between">
-        <Link href="/" className="text-2xl font-black tracking-tighter flex items-center gap-3 group">
-          <Image 
-            src="/pa_logo.png" 
-            alt="Parrokit Logo" 
-            width={32} 
-            height={32} 
-            className="rounded-[0.6rem] object-cover shadow-sm group-hover:scale-105 group-hover:shadow-[0_0_15px_rgba(79,187,245,0.4)] transition-all duration-300"
-          />
-
-          <span className="group-hover:text-brand-primary transition-colors duration-300">Parrokit</span>
-          <span className="text-brand-primary font-bold hidden sm:inline-block">Support</span>
+    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+      <div className="page-container h-16 flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="패로킷 홈">
+          <Image src="/pa_logo.png" alt="" width={32} height={32} className="rounded-[9px]" priority />
+          <span className="text-lg font-bold tracking-tight">패로킷</span>
         </Link>
-        
-        <div className="flex items-center gap-6 sm:gap-10 text-sm font-bold text-muted-foreground tracking-wide">
-          <Link href="/support" className="hover:text-brand-primary transition-colors">고객지원</Link>
-          <Link href="/terms" className="hover:text-brand-primary transition-colors">이용약관</Link>
-          <Link href="/privacy" className="hover:text-brand-primary transition-colors">개인정보처리방침</Link>
-        </div>
+
+        <nav aria-label="주 메뉴" className="hidden md:flex items-center gap-8 text-[15px] font-medium text-text-2">
+          {NAV_LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="hover:text-foreground transition-colors">
+              {l.label}
+            </Link>
+          ))}
+          <a
+            href={APP_STORE_URL}
+            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-pressed transition-colors"
+          >
+            앱 받기
+          </a>
+        </nav>
+
+        <details className="md:hidden relative">
+          <summary
+            aria-label="메뉴 열기"
+            className="list-none cursor-pointer rounded-lg p-2 -mr-2 text-foreground hover:bg-surface"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </summary>
+          <nav
+            aria-label="주 메뉴"
+            className="absolute right-0 top-12 w-56 rounded-2xl border border-border bg-background p-2 shadow-xl"
+          >
+            {NAV_LINKS.map((l) => (
+              <Link key={l.href} href={l.href} className="block rounded-xl px-4 py-3 text-[15px] font-medium hover:bg-surface">
+                {l.label}
+              </Link>
+            ))}
+            <a
+              href={APP_STORE_URL}
+              className="mt-1 block rounded-xl bg-primary px-4 py-3 text-center text-[15px] font-semibold text-white"
+            >
+              앱 받기
+            </a>
+          </nav>
+        </details>
       </div>
-    </nav>
+    </header>
   );
 }
-
