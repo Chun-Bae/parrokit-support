@@ -1,5 +1,6 @@
 // 자주 묻는 질문. 답은 앱 코드에서 확인한 것만 쓴다(.claude/app-facts.md).
-export type Faq = { id: string; category: FaqCategory; q: string; a: string[] };
+// keywords: 화면엔 안 보이고 검색에만 쓰는 다른 말(비번·취소·유튜브처럼 답에 없는 말로 찾을 때).
+export type Faq = { id: string; category: FaqCategory; q: string; a: string[]; keywords?: string[] };
 
 export const CATEGORIES = ["계정", "구독·결제", "패롯·크래커", "클립·자막", "학습", "데이터", "커뮤니티"] as const;
 export type FaqCategory = (typeof CATEGORIES)[number];
@@ -10,12 +11,14 @@ export const FAQS: Faq[] = [
     id: "login-methods",
     category: "계정",
     q: "어떤 방법으로 가입할 수 있나요?",
+    keywords: ["애플", "구글", "네이버", "회원가입", "소셜 로그인"],
     a: ["이메일, Google, 카카오, 네이버, Apple 계정으로 가입하고 로그인할 수 있어요."],
   },
   {
     id: "password-reset",
     category: "계정",
     q: "비밀번호를 잊어버렸어요.",
+    keywords: ["비번", "비번 찾기", "비밀번호 찾기"],
     a: [
       "로그인 화면에서 '비밀번호를 잊으셨나요?'를 누르고 가입한 이메일을 적은 뒤 '메일 전송'을 누르세요.",
       "비밀번호를 다시 정하는 링크가 메일로 가요. 메일이 안 보이면 스팸함도 확인해 주세요.",
@@ -25,6 +28,7 @@ export const FAQS: Faq[] = [
     id: "delete-account",
     category: "계정",
     q: "회원탈퇴는 어떻게 하나요?",
+    keywords: ["삭제", "계정 삭제", "계정 지우기"],
     a: [
       "더보기 화면을 맨 아래까지 내려 '회원탈퇴'를 누르고 '탈퇴'를 누르면 돼요.",
       "탈퇴하면 계정과 학습 기록, 보유한 패롯·크래커가 지워지고 되돌릴 수 없어요.",
@@ -46,7 +50,7 @@ export const FAQS: Faq[] = [
     q: "구독하면 무엇이 좋아지나요?",
     a: [
       "광고가 사라지고, 구독 패롯을 받고, 하루에 뜻·발음과 예문을 더 많이 채울 수 있어요. 클립을 서버에 백업할 수도 있어요.",
-      "라이트: 패롯 100 · 서버 백업 10GB · 뜻·발음 하루 15번 · 예문 하루 30번",
+      "라이트: 패롯 100 · 서버 백업 10GB · 뜻·발음·원문 하루 15번 · 예문 하루 30번",
       "플러스: 패롯 250 · 20GB · 하루 30번 · 80번",
       "프로: 패롯 400 · 30GB · 하루 60번 · 200번",
       "맥스: 패롯 700 · 80GB · 하루 120번 · 500번",
@@ -56,12 +60,14 @@ export const FAQS: Faq[] = [
     id: "sub-where",
     category: "구독·결제",
     q: "구독은 어디서 하나요?",
+    keywords: ["요금", "얼마"],
     a: ["더보기 > 상품 > '구독'을 누르면 단계를 고를 수 있어요. 가격은 그 화면에 나와요."],
   },
   {
     id: "sub-cancel",
     category: "구독·결제",
     q: "구독을 해지하고 싶어요.",
+    keywords: ["취소", "구독 취소", "정기 결제"],
     a: [
       "더보기 > 상품 > '구독' > '구독 관리'에서 하거나, 아이폰은 설정 > 맨 위 내 이름 > 구독, 안드로이드는 Google Play > 결제 및 정기 결제에서 해지할 수 있어요.",
       "해지해도 이미 결제한 기간이 끝날 때까지는 혜택이 이어져요.",
@@ -71,6 +77,7 @@ export const FAQS: Faq[] = [
     id: "refund",
     category: "구독·결제",
     q: "환불은 어떻게 받나요?",
+    keywords: ["취소", "결제 취소", "환급"],
     a: [
       "결제는 App Store와 Google Play에서 이루어져서, 환불도 결제한 스토어에 신청해야 해요.",
       "아이폰은 reportaproblem.apple.com, 안드로이드는 Google Play의 주문 내역에서 신청할 수 있어요.",
@@ -94,6 +101,7 @@ export const FAQS: Faq[] = [
     id: "parrot-what",
     category: "패롯·크래커",
     q: "패롯은 무엇이고 어떻게 얻나요?",
+    keywords: ["포인트", "재화"],
     a: [
       "패롯은 자동 자막 같은 AI 기능에 쓰는 앱 안의 재화예요.",
       "광고를 보면 3개(3분 간격), 더보기의 '충전'에서 사거나, 구독하면 받을 수 있어요. 크래커를 바꿔 얻을 수도 있어요.",
@@ -111,7 +119,7 @@ export const FAQS: Faq[] = [
     q: "뜻·발음 채우기 한도를 다 썼어요.",
     a: [
       "무료로는 하루에 뜻·발음·원문 생성 3번, 예문 생성 10번까지 쓸 수 있고, 한국 시각 자정에 다시 채워져요.",
-      "더 필요하면 더보기의 '오늘 쓴 자동 채우기'에서 3패롯으로 뜻·발음 5번 또는 예문 10번을 더할 수 있어요. 산 횟수는 사라지지 않아요.",
+      "더 필요하면 더보기의 '오늘 쓴 자동 채우기'에서 3패롯으로 뜻·발음·원문 5번 또는 예문 10번을 더할 수 있어요. 산 횟수는 사라지지 않아요.",
     ],
   },
   {
@@ -129,6 +137,7 @@ export const FAQS: Faq[] = [
     id: "clip-add",
     category: "클립·자막",
     q: "영상은 어떻게 넣나요?",
+    keywords: ["유튜브", "업로드", "동영상", "음성 파일"],
     a: [
       "보관함 오른쪽 위 '+' > '클립 추가'에서 '여기를 눌러 영상 고르기'를 누르고, 파일이나 사진 앱에서 영상을 고르세요. 음성 파일도 넣을 수 있어요.",
       "패로킷은 영상을 따로 제공하지 않아요. 직접 가진 영상만 넣어 주세요.",
@@ -138,6 +147,7 @@ export const FAQS: Faq[] = [
     id: "clip-limit",
     category: "클립·자막",
     q: "영상 길이나 크기에 제한이 있나요?",
+    keywords: ["용량", "5분"],
     a: ["클립은 5분까지 넣을 수 있고, 자동 자막은 30MB 이하 파일에서 만들 수 있어요."],
   },
   {
@@ -164,6 +174,7 @@ export const FAQS: Faq[] = [
     id: "shadowing-score",
     category: "학습",
     q: "따라 말하기 점수는 어떻게 매기나요?",
+    keywords: ["마이크", "음성 인식", "발음 평가"],
     a: [
       "기기의 음성 인식으로 말한 문장을 글로 바꿔 원문과 얼마나 비슷한지 점수로 보여 줘요. 80점 이상이면 성공이에요.",
       "발음을 하나하나 교정해 주지는 않아요. 녹음은 서버에 저장되지 않아요.",
@@ -175,7 +186,7 @@ export const FAQS: Faq[] = [
     q: "단어 게임에는 무엇이 있나요?",
     a: [
       "예문 빈칸 채우기, 뜻 고르기, 듣고 고르기, OX 퀴즈, 카드 짝 맞추기, 뜻 그대로 쓰기, 스펠링 쓰기 일곱 가지예요.",
-      "보관함 > 단어에서 '단어 게임'을 누르세요. 단어가 2개 이상 있어야 해요.",
+      "보관함 > 단어에서 '내 단어' 줄의 게임기 아이콘('단어 게임')을 누르세요. 단어가 10개 이상 있어야 해요.",
     ],
   },
   {
@@ -188,6 +199,7 @@ export const FAQS: Faq[] = [
     id: "reminder",
     category: "학습",
     q: "연습 알림 시간을 바꾸고 싶어요.",
+    keywords: ["푸시", "알림 끄기"],
     a: ["더보기 > 앱 > '연습 알림'에서 받는 시각, 얼마나 자주, 어떤 문장을 어떤 차례로 받을지 고를 수 있어요."],
   },
   {
@@ -202,6 +214,7 @@ export const FAQS: Faq[] = [
     id: "new-phone",
     category: "데이터",
     q: "폰을 바꾸면 기록이 이어지나요?",
+    keywords: ["기기 변경", "폰 바꾸기", "기기 이동", "옮기기"],
     a: [
       "같은 계정으로 로그인하면 문장, 단어, 학습 진도, 패롯·크래커가 그대로 돌아와요.",
       "클립은 기기에 저장돼요. 구독 중 서버에 백업한 클립은 돌아오고, 그 밖의 클립은 바꾸기 전에 '백업'으로 파일을 만들어 두세요.",
@@ -211,6 +224,7 @@ export const FAQS: Faq[] = [
     id: "backup",
     category: "데이터",
     q: "백업은 어떻게 하나요?",
+    keywords: ["내보내기", "옮기기"],
     a: [
       "더보기 > 데이터 > '백업'에서 내 문장, 내 단어, 클립과 자막 중 고른 것을 .zip 파일로 저장해요.",
       "'불러오기'로 그 파일을 고르면 되살릴 수 있어요. 없는 문장·단어만 더해지고 클립은 파일의 것으로 바뀌어요.",
@@ -243,3 +257,21 @@ export const FAQS: Faq[] = [
     ],
   },
 ];
+
+// 화면을 따라 하는 도움말이 있는 질문 → 도움말 문서 slug. 답 아래에 '화면으로 보기' 칩을 단다.
+export const FAQ_HELP: Record<string, string> = {
+  "delete-account": "delete-account",
+  "sub-benefits": "subscription",
+  "sub-where": "subscription",
+  "parrot-what": "parrot",
+  "fill-limit": "parrot",
+  cracker: "parrot",
+  "clip-add": "add-clip",
+  "subtitle-sync": "add-clip",
+  shorts: "shorts",
+  review: "review",
+  "new-phone": "backup",
+  backup: "backup",
+  "community-tabs": "community-post",
+  "question-bounty": "community-post",
+};

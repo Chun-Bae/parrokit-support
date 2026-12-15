@@ -1,15 +1,41 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import PhoneSimulator from "@/components/PhoneSimulator";
 import StoreButtons from "@/components/StoreButtons";
 import DownloadQR from "@/components/DownloadQR";
+import TierScroller from "@/components/TierScroller";
+import Reveal from "@/components/Reveal";
+import { COMMUNITY_TABS, TabIcon } from "@/components/communityTabs";
+import JsonLd from "@/components/JsonLd";
+import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL } from "@/components/site";
+
+// 검색 결과용: 사이트 이름(WebSite)과 앱 정보(MobileApplication). 앱은 무료, 구독은 앱 안에서.
+const LD = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "패로킷", alternateName: "Parrokit", url: `${SITE_URL}/`, inLanguage: "ko" },
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: "패로킷",
+    alternateName: "Parrokit",
+    description: "영상에 AI 자막을 붙이고, 문장은 따라 말하며, 단어는 게임과 복습으로 익히는 외국어 학습 앱.",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "iOS, Android",
+    inLanguage: "ko",
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/icon.png`,
+    sameAs: [APP_STORE_URL, PLAY_STORE_URL],
+    offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
+  },
+];
 
 const steps = [
-  { n: "01", title: "영상 올리기", body: "내가 가진 영상 클립을 고르면 끝이에요." },
-  { n: "02", title: "AI 자막", body: "소리를 듣고 원문·번역·발음 자막을 붙여요." },
-  { n: "03", title: "따라 말하기", body: "한 문장씩 듣고 말하면 얼마나 비슷한지 점수로 보여 줘요." },
-  { n: "04", title: "단어 게임", body: "모은 단어를 7가지 게임으로 익혀요." },
-  { n: "05", title: "복습", body: "잊을 때쯤 다시 꺼내 보여 줘요." },
+  { n: "01", title: "영상 올리기", body: "내가 가진 영상 클립을 고르면 끝이에요.", icon: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9.5 4.5 2.5-4.5 2.5z" /></> },
+  { n: "02", title: "AI 자막", body: "소리를 듣고 원문·번역·발음 자막을 붙여요.", icon: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M7 11h4M13 11h4M7 15h7" /></> },
+  { n: "03", title: "따라 말하기", body: "한 문장씩 듣고 말하면 얼마나 비슷한지 점수로 보여 줘요.", icon: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></> },
+  { n: "04", title: "단어 게임", body: "모은 단어를 7가지 게임으로 익혀요.", icon: <><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.3 2l-1-1.2h-5.4l-1 1.2A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4Z" /><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01" /></> },
+  { n: "05", title: "복습", body: "잊을 때쯤 다시 꺼내 보여 줘요.", icon: <><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5" /><path d="M20 4v4.5h-4.5" /><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5" /><path d="M4 20v-4.5h4.5" /></> },
 ];
 
 const features = [
@@ -19,13 +45,15 @@ const features = [
     title: "처음 보는 언어도\n읽을 수 있게",
     points: ["영상 소리를 듣고 자막을 만들어요", "번역과 함께 읽는 법(발음)도 적어 줘요", "쇼츠처럼 넘기며 문장마다 반복해요"],
     screen: "/screens/shorts.webp",
+    tone: "dark",
   },
   {
     id: "shadowing",
-    eyebrow: "쉐도잉",
+    eyebrow: "따라 말하기",
     title: "듣고, 따라 말하고,\n점수로 확인",
     points: ["앵무새가 문장을 읽어 줘요", "마이크로 따라 말하면 비슷한 정도를 점수로", "듣고 말할수록 문장 단계가 올라가요"],
     screen: "/screens/home.webp",
+    tone: "sky",
   },
   {
     id: "sentences",
@@ -33,19 +61,31 @@ const features = [
     title: "영상 속 문장이\n나만의 교재로",
     points: ["뜻·발음·원문을 자동으로 채워요", "오늘 다시 볼 문장을 복습 카드로 띄워요", "다른 사람이 공유한 문장도 둘러봐요"],
     screen: "/screens/sentences.webp",
+    tone: "indigo",
   },
   {
     id: "words",
-    eyebrow: "단어장 · 단어 게임",
+    eyebrow: "내 단어 · 단어 게임",
     title: "외우는 대신\n게임으로",
     points: [
       "예문 빈칸 채우기 · 뜻 고르기 · 듣고 고르기",
-      "OX 퀴즈 · 카드 짝 맞추기 · 뜻 쓰기 · 스펠링 쓰기",
+      "OX 퀴즈 · 카드 짝 맞추기 · 뜻 그대로 쓰기 · 스펠링 쓰기",
       "단어 시험지(PDF)로 뽑아 볼 수도 있어요",
     ],
-    screen: "/screens/words.webp",
+    screen: "/screens/games.webp",
+    tone: "mint",
   },
-];
+] as const;
+
+// 기능 칸 오른쪽 그림판 색. 폰은 아래가 판 밖으로 잘리게 둔다.
+const TONES = {
+  dark: { panel: "bg-gradient-to-br from-[#0b1b33] to-[#173f73]", glow: "bg-[#4fbbf5]/25" },
+  sky: { panel: "bg-gradient-to-br from-[#e6f3ff] to-[#cfe8ff] dark:from-[#0f2a47] dark:to-[#0b1b33]", glow: "bg-white/60 dark:bg-[#4fbbf5]/15" },
+  indigo: { panel: "bg-gradient-to-br from-[#eef0ff] to-[#dfe4ff] dark:from-[#1a1f45] dark:to-[#11142e]", glow: "bg-white/60 dark:bg-[#7c8cff]/15" },
+  mint: { panel: "bg-gradient-to-br from-[#e7f9f1] to-[#cff1e3] dark:from-[#0f3328] dark:to-[#0a221b]", glow: "bg-white/60 dark:bg-[#34d399]/15" },
+} as const;
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // 숫자는 앱 코드 기준(.claude/app-facts.md 구독 단계 표). 가격은 스토어마다 달라 적지 않는다.
 type Tier = { name: string; level: number; parrot: number; backup?: string; fill: number; example: number; pick?: boolean };
@@ -75,18 +115,19 @@ function TierCard({ t }: { t: Tier }) {
   const paid = t.level > 0;
   const rows = [
     { on: paid, label: "광고", value: paid ? "없음" : "있음" },
-    { on: !!t.backup, label: "클립 백업", value: t.backup ?? "없음" },
-    { on: true, label: "뜻·발음", value: `하루 ${t.fill}번` },
-    { on: true, label: "예문", value: `하루 ${t.example}번` },
+    { on: !!t.backup, label: "서버 백업", value: t.backup ?? "없음" },
+    { on: true, label: "뜻·발음·원문", value: `${t.fill}번`, daily: true },
+    { on: true, label: "예문", value: `${t.example}번`, daily: true },
   ];
   return (
     <div
+      data-pick={t.pick ? "" : undefined}
       className={`relative flex flex-col rounded-3xl p-6 ${
         t.pick
-          ? "bg-gradient-to-b from-[#1a75ff] to-[#0050d8] text-white shadow-[0_24px_60px_-20px_rgba(0,100,255,0.6)] lg:-my-4 lg:py-10"
+          ? "bg-gradient-to-b from-[#0060f0] to-[#0042b8] text-white shadow-[0_24px_60px_-20px_rgba(0,100,255,0.6)] lg:-my-4 lg:py-10"
           : paid
-            ? "border border-border bg-background"
-            : "border border-dashed border-border bg-transparent"
+            ? "bg-background shadow-[0_1px_2px_rgba(17,20,24,0.04),0_10px_30px_-16px_rgba(17,20,24,0.18)]"
+            : "bg-background/50"
       }`}
     >
       <div className="flex items-center justify-between">
@@ -96,7 +137,7 @@ function TierCard({ t }: { t: Tier }) {
         ) : (
           <span className="flex gap-1" aria-hidden>
             {[1, 2, 3, 4].map((i) => (
-              <span key={i} className={`h-1.5 w-1.5 rounded-full ${i <= t.level ? "bg-primary" : "bg-border"}`} />
+              <span key={i} className={`h-1.5 w-1.5 rounded-full ${i <= t.level ? "bg-primary-fill" : "bg-border"}`} />
             ))}
           </span>
         )}
@@ -106,18 +147,27 @@ function TierCard({ t }: { t: Tier }) {
         <span className="text-4xl font-bold tabular-nums tracking-tight">{t.parrot.toLocaleString("ko-KR")}</span>
         <span className={`text-sm ${t.pick ? "text-white/80" : "text-text-2"}`}>패롯</span>
       </p>
-      <p className={`text-xs ${t.pick ? "text-white/70" : "text-text-3"}`}>구독 패롯</p>
+      <p className={`text-xs ${t.pick ? "text-white/85" : "text-text-3"}`}>구독 패롯</p>
 
       <ul className={`mt-6 space-y-2.5 border-t pt-6 text-sm ${t.pick ? "border-white/20" : "border-border"}`}>
-        {rows.map((r) => (
-          <li
-            key={r.label}
-            className={`flex items-center gap-2 ${r.on ? (t.pick ? "" : "[&>svg]:text-primary") : t.pick ? "text-white/60" : "text-text-3"}`}
-          >
-            <Check on={r.on} />
-            <span className={r.on ? (t.pick ? "text-white/80" : "text-text-2") : ""}>{r.label}</span>
-            <span className="ml-auto font-semibold tabular-nums whitespace-nowrap">{r.value}</span>
-          </li>
+        {rows.map((r, i) => (
+          <Fragment key={r.label}>
+            {r.daily && !rows[i - 1]?.daily && (
+              <li aria-hidden className={`pt-1.5 text-xs font-semibold ${t.pick ? "text-white/70" : "text-text-3"}`}>
+                하루
+              </li>
+            )}
+            <li
+              className={`flex items-center gap-2 ${r.on ? (t.pick ? "" : "[&>svg]:text-primary") : t.pick ? "text-white/60" : "text-text-3"}`}
+            >
+              <Check on={r.on} />
+              <span className={`whitespace-nowrap ${r.on ? (t.pick ? "text-white/80" : "text-text-2") : ""}`}>{r.label}</span>
+              <span className="ml-auto font-semibold tabular-nums whitespace-nowrap">
+                {r.daily && <span className="sr-only">하루 </span>}
+                {r.value}
+              </span>
+            </li>
+          </Fragment>
         ))}
       </ul>
     </div>
@@ -127,6 +177,7 @@ function TierCard({ t }: { t: Tier }) {
 export default function Home() {
   return (
     <>
+      <JsonLd data={LD} />
       {/* 첫 화면 */}
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_80%_-10%,var(--primary-soft),transparent)]" />
@@ -149,7 +200,18 @@ export default function Home() {
               <DownloadQR />
             </div>
           </div>
-          <PhoneSimulator />
+          {/* 폰 뒤 앱 색 빛 두 개(앵무새 파랑·남색). isolate로 이 칸 안에서만 뒤로 깐다. */}
+          <div className="relative isolate">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-1/2 top-[42%] -z-10 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4fbbf5]/30 blur-3xl dark:bg-[#4fbbf5]/15"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-[64%] top-[26%] -z-10 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1b5999]/20 blur-3xl dark:bg-[#1b5999]/35"
+            />
+            <PhoneSimulator />
+          </div>
         </div>
       </section>
 
@@ -157,12 +219,26 @@ export default function Home() {
       <section className="border-y border-border bg-surface">
         <div className="page-container py-16">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">영상 하나로 시작하는 다섯 걸음</h2>
-          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {steps.map((s) => (
-              <li key={s.n} className="rounded-2xl bg-background p-5 border border-border">
-                <span className="text-sm font-bold text-primary">{s.n}</span>
-                <p className="mt-2 font-bold">{s.title}</p>
-                <p className="mt-1 text-sm text-text-2">{s.body}</p>
+          {/* 모바일은 세로 줄, 데스크톱은 가로 줄로 아이콘을 잇는다. */}
+          <ol className="mt-10 grid gap-8 lg:grid-cols-5 lg:gap-4">
+            {steps.map((s, i) => (
+              <li key={s.n} className="relative flex gap-4 lg:flex-col lg:items-center lg:text-center">
+                {i < steps.length - 1 ? (
+                  <span
+                    aria-hidden
+                    className="absolute left-6 top-14 -bottom-6 w-0.5 -translate-x-1/2 rounded-full bg-primary/20 lg:left-[calc(50%+2rem)] lg:top-6 lg:bottom-auto lg:h-0.5 lg:w-[calc(100%-3rem)] lg:translate-x-0"
+                  />
+                ) : null}
+                <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-background text-primary shadow-[0_1px_2px_rgba(17,20,24,0.04),0_10px_30px_-16px_rgba(17,20,24,0.25)]">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    {s.icon}
+                  </svg>
+                </span>
+                <div className="lg:mt-4">
+                  <p className="text-xs font-bold tabular-nums text-primary">{s.n}</p>
+                  <p className="mt-0.5 font-bold">{s.title}</p>
+                  <p className="mt-1 text-sm text-text-2 lg:px-2">{s.body}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -170,46 +246,69 @@ export default function Home() {
       </section>
 
       {/* 기능 */}
-      <section id="features" className="scroll-mt-16">
-        <div className="page-container py-20 space-y-24">
-          {features.map((f, i) => (
-            <div key={f.id} className={`grid items-center gap-10 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-              <div className="space-y-5">
-                <p className="text-sm font-bold text-primary">{f.eyebrow}</p>
-                <h2 className="whitespace-pre-line text-3xl sm:text-4xl font-bold leading-tight tracking-tight">{f.title}</h2>
-                <ul className="space-y-3">
-                  {f.points.map((p) => (
-                    <li key={p} className="flex gap-3 text-text-2">
-                      <svg className="mt-1 shrink-0 text-primary" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d="M5 12.5 10 17 19 7" />
-                      </svg>
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="flex justify-center rounded-[2rem] bg-surface py-10">
-                <div className="w-[220px] rounded-[2.4rem] bg-[#0b0c0e] p-2 shadow-xl">
-                  <div className="relative overflow-hidden rounded-[2rem]" style={{ aspectRatio: "660 / 1434" }}>
-                    <Image src={f.screen} alt={`${f.eyebrow} 화면`} fill sizes="220px" className="object-cover" />
+      <section id="features">
+        <div className="page-container space-y-24 py-20 md:space-y-32 md:py-28">
+          {features.map((f, i) => {
+            const tone = TONES[f.tone];
+            return (
+              <div key={f.id} className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+                <div className={`space-y-6 ${i % 2 ? "md:order-2" : ""}`}>
+                  <p className="text-sm font-bold text-primary">{f.eyebrow}</p>
+                  <h2 className="whitespace-pre-line text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{f.title}</h2>
+                  <ul className="space-y-3.5">
+                    {f.points.map((p) => (
+                      <li key={p} className="flex gap-3 text-text-2">
+                        <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M5 12.5 10 17 19 7" />
+                          </svg>
+                        </span>
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Reveal>
+                <div className={`relative h-[420px] overflow-hidden rounded-[2.5rem] sm:h-[480px] ${tone.panel}`}>
+                  <div aria-hidden className={`absolute -left-16 -top-16 h-64 w-64 rounded-full blur-3xl ${tone.glow}`} />
+                  <div aria-hidden className={`absolute -bottom-20 -right-10 h-72 w-72 rounded-full blur-3xl ${tone.glow}`} />
+                  <div className="absolute left-1/2 top-12 w-[230px] -translate-x-1/2 rounded-[2.6rem] bg-[#0b0c0e] p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] sm:w-[250px]">
+                    <div className="relative overflow-hidden rounded-[2.1rem]" style={{ aspectRatio: "660 / 1434" }}>
+                      <Image src={f.screen} alt={`${f.eyebrow} 화면`} fill sizes="250px" className="object-cover" />
+                    </div>
                   </div>
                 </div>
+                </Reveal>
               </div>
-            </div>
-          ))}
+            );
+          })}
 
           {/* 커뮤니티·체험 */}
-          <div className="grid gap-4 md:grid-cols-2">
-            <Link href="/community" className="group rounded-[2rem] border border-border p-8 transition-colors hover:border-primary">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Link href="/community" className="group rounded-[2rem] bg-surface p-8 transition-colors hover:bg-primary-soft">
+              <div className="mb-6 flex flex-wrap gap-2" aria-hidden>
+                {COMMUNITY_TABS.map((t) => (
+                  <TabIcon key={t.name} tab={t} className="h-11 w-11" size={20} />
+                ))}
+              </div>
               <p className="text-sm font-bold text-primary">커뮤니티</p>
               <h2 className="mt-3 text-2xl font-bold">같이 공부해요</h2>
               <p className="mt-3 text-text-2">문장을 나누고, 질문하고, 투표해요. 연습할수록 캐릭터도 자라요.</p>
               <span className="mt-6 inline-block font-semibold text-primary group-hover:translate-x-1 transition-transform">둘러보기 →</span>
             </Link>
-            <Link href="/try" className="group rounded-[2rem] bg-primary p-8 text-white">
-              <p className="text-sm font-bold opacity-80">체험</p>
+            {/* 앵무새 자리: 폰 폭에선 글 아래(pb), sm부터 글 옆(pr). 앵무새 크기·옆 여백은 px로 둬서
+                글자를 크게 키워도 같이 커져 글 칸을 밀어내지 않는다. */}
+            <Link href="/try" className="group relative overflow-hidden rounded-[2rem] bg-primary-fill p-8 pb-28 text-white sm:pb-8 sm:pr-[176px]">
+              <Image
+                src="/parrot.webp"
+                alt=""
+                width={150}
+                height={158}
+                className="pointer-events-none absolute -bottom-6 -right-4 w-[112px] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-4deg] sm:w-[160px]"
+              />
+              <p className="text-sm font-bold">체험</p>
               <h2 className="mt-3 text-2xl font-bold">앱 받기 전에 맛보기</h2>
-              <p className="mt-3 opacity-90">단어 게임과 따라 말하기를 여기서 바로 해 보세요.</p>
+              <p className="mt-3">단어 게임과 따라 말하기를 여기서 바로 해 보세요.</p>
               <span className="mt-6 inline-block font-semibold group-hover:translate-x-1 transition-transform">체험해 보기 →</span>
             </Link>
           </div>
@@ -223,14 +322,14 @@ export default function Home() {
             <p className="text-sm font-bold text-primary">구독</p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight">무료로 시작하고, 더 필요하면 구독</h2>
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-center">
+          <TierScroller>
             {tiers.map((t) => (
               <TierCard key={t.name} t={t} />
             ))}
-          </div>
+          </TierScroller>
           <ul className="mt-10 flex flex-wrap gap-2 text-xs text-text-2">
             {["월간 · 연간", "가격은 앱 구독 화면에서", "해지는 스토어 구독 관리에서"].map((x) => (
-              <li key={x} className="rounded-full border border-border bg-background px-3 py-1.5">
+              <li key={x} className="rounded-full bg-background px-3 py-1.5">
                 {x}
               </li>
             ))}

@@ -14,7 +14,7 @@ export const HELP_DOCS: HelpDoc[] = [
   {
     slug: "add-word",
     title: "단어 만들기",
-    summary: "외울 단어를 단어장에 넣고 뜻·발음을 자동으로 채워요.",
+    summary: "외울 단어를 '내 단어'에 넣고 뜻·발음을 자동으로 채워요.",
     group: "학습",
     steps: [
       {
@@ -229,11 +229,11 @@ export const HELP_DOCS: HelpDoc[] = [
       },
     ],
     tips: [
-      "라이트: 구독 패롯 100 · 서버 백업 10GB · 뜻·발음 하루 15번 · 예문 하루 30번",
+      "라이트: 구독 패롯 100 · 서버 백업 10GB · 뜻·발음·원문 하루 15번 · 예문 하루 30번",
       "플러스: 구독 패롯 250 · 20GB · 하루 30번 · 80번",
       "프로: 구독 패롯 400 · 30GB · 하루 60번 · 200번",
       "맥스: 구독 패롯 700 · 80GB · 하루 120번 · 500번",
-      "무료는 뜻·발음 하루 3번, 예문 하루 10번이에요. 서버 백업이 있으면 보관함 > 클립에서 클립을 밀어 '백업'할 수 있어요.",
+      "무료는 뜻·발음·원문 하루 3번, 예문 하루 10번이에요. 서버 백업이 있으면 보관함 > 클립에서 클립을 밀어 '백업'할 수 있어요.",
       "남은 구독 패롯은 다음 기간으로 넘어가고, 구독이 끝나면 사라져요. 구독 패롯이 먼저 쓰여요.",
       "해지는 '구독' > '구독 관리' 또는 스토어의 구독 관리에서 해요. 해지해도 결제한 기간이 끝날 때까지는 혜택이 이어져요.",
     ],
@@ -306,7 +306,7 @@ export const HELP_DOCS: HelpDoc[] = [
       {
         image: "/help/parrot/02.webp",
         title: "하루 한도 늘리기",
-        body: "'오늘 쓴 자동 채우기'에서 오늘 쓴 횟수를 봐요. 다 쓰면 3패롯으로 뜻·발음 5번(+5) 또는 예문 10번(+10)을 더해요. 산 횟수는 사라지지 않아요.",
+        body: "'오늘 쓴 자동 채우기'에서 오늘 쓴 횟수를 봐요. 다 쓰면 3패롯으로 뜻·발음·원문 5번(+5) 또는 예문 10번(+10)을 더해요. 산 횟수는 사라지지 않아요.",
       },
       {
         image: "/help/parrot/03.webp",
@@ -321,7 +321,7 @@ export const HELP_DOCS: HelpDoc[] = [
     ],
     tips: [
       "패롯은 자동 자막(영상 10초에 1패롯)과 음성 만들기 같은 AI 기능에 써요. 쓰기 전에 몇 패롯인지 먼저 알려 줘요.",
-      "뜻·발음·예문 채우기는 하루 무료 한도(뜻·발음 3번, 예문 10번) 안에서는 패롯이 들지 않아요. 한도는 한국 시각 자정에 다시 채워져요.",
+      "뜻·발음·예문 채우기는 하루 무료 한도(뜻·발음·원문 3번, 예문 10번) 안에서는 패롯이 들지 않아요. 한도는 한국 시각 자정에 다시 채워져요.",
       "구독 패롯은 먼저 쓰이고 환전할 수 없어요.",
       "크래커는 따라 말하기에 성공하거나 단어 복습에 답할 때 받아요. 커뮤니티 질문의 현상금으로도 써요.",
       "패롯과 크래커는 현금으로 바꿀 수 없고, 탈퇴하면 사라져요.",
@@ -352,7 +352,7 @@ export const HELP_DOCS: HelpDoc[] = [
     tips: [
       "복습 간격은 처음 1일, 그다음 3일, 그 뒤로는 점점 늘어나요(최대 1년).",
       "단어도 보관함 > '단어' 탭 오른쪽 아래 카드 더미에서 같은 방법으로 복습해요.",
-      "단어 게임에서 틀린 단어는 복습에 더 빨리 돌아와요.",
+      "단어 게임에서 틀린 단어는 오늘 복습에 올라와요.",
       "복습에 답하면 크래커를 받을 수 있어요.",
       "더보기 > 앱 > '연습 알림'을 켜 두면 정한 시각에 연습할 문장을 알려 줘요.",
     ],
@@ -361,4 +361,30 @@ export const HELP_DOCS: HelpDoc[] = [
 
 export function findDoc(slug: string) {
   return HELP_DOCS.find((d) => d.slug === slug);
+}
+
+export const HELP_GROUPS = ["시작하기", "학습", "커뮤니티", "구독·결제", "계정·데이터"] as const;
+
+// 목록 페이지와 문서 끝 '이전·다음'이 같은 순서를 쓴다.
+export function orderedDocs() {
+  return HELP_GROUPS.flatMap((g) => HELP_DOCS.filter((d) => d.group === g));
+}
+
+// 카드에 보일 캡처: 몇 번째 단계 그림을, 어느 부분이 보이게 자를지.
+// 기본은 첫 단계의 위쪽. 첫 단계가 다른 문서와 같은 화면(보관함 등)이면 다른 단계를 고른다.
+// focus는 CSS object-position의 세로 값(top·center·bottom 또는 %).
+const COVER: Record<string, { step?: number; focus?: string }> = {
+  "add-clip": { step: 4 },
+  shorts: { step: 1, focus: "82%" },
+  subscription: { step: 1 },
+  review: { step: 1, focus: "bottom" },
+  backup: { focus: "center" },
+  "delete-account": { focus: "bottom" },
+};
+
+// 문서를 대표하는 캡처(목록 카드·공유 그림이 같이 쓴다).
+export function coverOf(doc: HelpDoc) {
+  const c = COVER[doc.slug] ?? {};
+  const step = doc.steps[c.step ?? 0] ?? doc.steps[0];
+  return { image: step.image, focus: c.focus ?? "top" };
 }

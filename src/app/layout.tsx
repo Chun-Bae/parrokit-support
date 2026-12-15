@@ -2,14 +2,19 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_KR } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import DownloadQR from "@/components/DownloadQR";
 import Footer from "@/components/Footer";
 
 // 앱(IBMPlexSansKR)과 같은 글꼴.
 const plex = IBM_Plex_Sans_KR({
-  weight: ["400", "500", "600", "700"],
+  // 500은 위 메뉴에만 쓰여서 뺐다. 한글 글꼴은 굵기 하나에 조각 파일이 90여 개라 굵기 수가 곧 CSS·내려받기 양이다.
+  weight: ["400", "600", "700"],
   subsets: ["latin"],
   variable: "--font-plex",
   display: "swap",
+  // 한글 조각에는 subset 이름이 없어 preload를 켜 두면 굵기마다 조각 전부(187개, 약 1.6MB)를 페이지마다 먼저 받았다.
+  // 끄면 브라우저가 화면에 실제로 쓰인 글자의 unicode-range 조각만 받는다.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -47,10 +52,10 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${plex.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-primary-fill focus:px-4 focus:py-2 focus:text-white">
           본문으로 건너뛰기
         </a>
-        <Navbar />
+        <Navbar qr={<DownloadQR size={112} />} />
         <main id="main" className="flex-1">
           {children}
         </main>

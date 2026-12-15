@@ -24,7 +24,7 @@ const linkClass = "text-text-2 transition-colors hover:text-foreground";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-border bg-surface">
+    <footer className="mt-auto border-t border-border bg-surface print:hidden">
       <div className="page-container grid grid-cols-2 gap-x-8 gap-y-12 pt-16 pb-14 sm:gap-x-12 lg:grid-cols-[1.6fr_1fr_1fr]">
         <div className="col-span-2 space-y-4 lg:col-span-1">
           <Link href="/" className="inline-flex items-center gap-3">

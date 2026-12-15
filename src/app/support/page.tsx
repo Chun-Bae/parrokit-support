@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import FaqList from "./FaqList";
-import { FAQS } from "./faqs";
+import { FAQ_HELP, FAQS } from "./faqs";
+import { findDoc } from "../help/docs";
 import { CONTACT_EMAIL } from "@/components/site";
 
 export const metadata: Metadata = {
@@ -10,24 +10,6 @@ export const metadata: Metadata = {
   description: "패로킷 계정, 구독·환불, 패롯, 자동 자막, 학습, 백업, 커뮤니티에 대해 자주 묻는 질문과 답입니다.",
   alternates: { canonical: "/support" },
 };
-
-// 검색이 붙기 전(또는 JS 없이)에도 모든 질문과 답이 HTML에 들어가게 한다.
-function StaticList() {
-  return (
-    <ul className="mt-8 divide-y divide-border border-y border-border">
-      {FAQS.map((f) => (
-        <li key={f.id} className="py-4">
-          <p className="font-semibold">{f.q}</p>
-          <div className="mt-2 space-y-2 text-text-2">
-            {f.a.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -38,6 +20,14 @@ const jsonLd = {
     acceptedAnswer: { "@type": "Answer", text: f.a.join(" ") },
   })),
 };
+
+// 질문 id → 도움말 링크(제목은 도움말 문서에서 가져온다).
+const helpLinks = Object.fromEntries(
+  Object.entries(FAQ_HELP).flatMap(([id, slug]) => {
+    const doc = findDoc(slug);
+    return doc ? [[id, { href: `/help/${doc.slug}`, title: doc.title }]] : [];
+  }),
+);
 
 export default function SupportPage() {
   return (
@@ -51,9 +41,8 @@ export default function SupportPage() {
         </p>
 
         <div className="mt-10">
-          <Suspense fallback={<StaticList />}>
-            <FaqList />
-          </Suspense>
+          {/* 검색·분류가 있는 목록을 서버에서 그대로 그린다(답은 접힌 details 안에 있어 JS 없이도 HTML에 들어간다). */}
+          <FaqList helpLinks={helpLinks} />
         </div>
 
         <section className="mt-16 rounded-3xl bg-surface p-8">
@@ -63,7 +52,7 @@ export default function SupportPage() {
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("[패로킷 문의]")}`}
-            className="mt-5 inline-flex rounded-full bg-primary px-5 py-2.5 font-semibold text-white hover:bg-primary-pressed"
+            className="mt-5 inline-flex rounded-full bg-primary-fill px-5 py-2.5 font-semibold text-white hover:bg-primary-fill-pressed print:hidden"
           >
             메일 보내기
           </a>
