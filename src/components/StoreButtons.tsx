@@ -20,19 +20,19 @@ function PlayMark() {
 }
 
 const base =
-  "inline-flex items-center gap-3 rounded-2xl bg-foreground text-background px-5 py-3 transition-transform hover:-translate-y-0.5 focus-visible:-translate-y-0.5";
+  "inline-flex items-center gap-3 rounded-2xl bg-foreground text-background px-5 py-3 transition-transform hover:-translate-y-0.5 focus-visible:-translate-y-0.5 forced-colors:border";
 
 export default function StoreButtons({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
-      <a href={APP_STORE_URL} className={base} aria-label="App Store에서 패로킷 받기">
+      <a href={APP_STORE_URL} data-print-color="" className={base} aria-label="App Store에서 패로킷 받기">
         <AppleMark />
         <span className="flex flex-col leading-tight text-left">
           <span className="text-[11px] opacity-80">App Store에서</span>
           <span className="text-base font-semibold">다운로드</span>
         </span>
       </a>
-      <a href={PLAY_STORE_URL} className={base} aria-label="Google Play에서 패로킷 받기">
+      <a href={PLAY_STORE_URL} data-print-color="" className={base} aria-label="Google Play에서 패로킷 받기">
         <PlayMark />
         <span className="flex flex-col leading-tight text-left">
           <span className="text-[11px] opacity-80">Google Play에서</span>

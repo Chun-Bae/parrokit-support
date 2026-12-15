@@ -132,7 +132,7 @@ export default function ShadowingDemo() {
             key={s.text}
             onClick={() => pick(i)}
             aria-pressed={i === index}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
+            data-print-color="" className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
               i === index ? "bg-foreground text-background" : "bg-background text-text-2 hover:text-foreground"
             }`}
           >
@@ -171,7 +171,7 @@ export default function ShadowingDemo() {
         </button>
         <button
           onClick={record}
-          className={`rounded-2xl py-4 font-semibold text-white ${listening ? "bg-highlight animate-pulse motion-reduce:animate-none" : "bg-primary-fill hover:bg-primary-fill-pressed"}`}
+          data-print-color="" className={`rounded-2xl py-4 font-semibold text-white ${listening ? "bg-highlight animate-pulse motion-reduce:animate-none" : "bg-primary-fill hover:bg-primary-fill-pressed"}`}
         >
           {listening ? "듣는 중… 눌러서 멈추기" : "따라 말하기"}
         </button>

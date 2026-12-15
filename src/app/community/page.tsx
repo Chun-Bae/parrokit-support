@@ -42,7 +42,7 @@ export default function CommunityPage() {
 
         <ul className="mt-20 grid gap-4 sm:grid-cols-2">
           {tabs.map((t) => (
-            <li key={t.name} className="flex gap-5 rounded-3xl bg-surface p-6">
+            <li key={t.name} className="flex gap-5 rounded-3xl bg-surface p-6 forced-colors:border">
               <TabIcon tab={t} className="h-14 w-14" size={26} />
               <div>
                 <h2 className="text-lg font-bold">{t.name}</h2>

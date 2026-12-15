@@ -87,7 +87,7 @@ export default function Navbar({ qr }: { qr?: ReactNode }) {
           <div className="group relative ml-3">
             <a
               href={APP_STORE_URL}
-              className="block rounded-full bg-primary-fill px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-fill-pressed"
+              className="block rounded-full bg-primary-fill px-4 py-2 text-sm font-semibold text-white forced-colors:border transition-colors hover:bg-primary-fill-pressed"
             >
               앱 받기
             </a>
@@ -131,7 +131,7 @@ export default function Navbar({ qr }: { qr?: ReactNode }) {
               );
             })}
             {/* 폰에서는 기기에 맞는 스토어로 보낸다(/download가 iOS·안드로이드를 가린다). */}
-            <a href="/download" className="mt-1 block rounded-xl bg-primary-fill px-4 py-3 text-center text-[15px] font-semibold text-white">
+            <a href="/download" className="mt-1 block rounded-xl bg-primary-fill forced-colors:border px-4 py-3 text-center text-[15px] font-semibold text-white">
               앱 받기
             </a>
           </nav>

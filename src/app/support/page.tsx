@@ -45,14 +45,14 @@ export default function SupportPage() {
           <FaqList helpLinks={helpLinks} />
         </div>
 
-        <section className="mt-16 rounded-3xl bg-surface p-8">
+        <section className="mt-16 rounded-3xl bg-surface p-8 forced-colors:border">
           <h2 className="text-xl font-bold">답을 못 찾았나요?</h2>
           <p className="mt-2 text-text-2">
             메일로 물어봐 주세요. 앱의 더보기 화면 캡처와 쓰는 기기(아이폰/안드로이드)를 함께 적어 주시면 더 빨리 도와드릴 수 있어요.
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("[패로킷 문의]")}`}
-            className="mt-5 inline-flex rounded-full bg-primary-fill px-5 py-2.5 font-semibold text-white hover:bg-primary-fill-pressed print:hidden"
+            className="mt-5 inline-flex rounded-full bg-primary-fill forced-colors:border px-5 py-2.5 font-semibold text-white hover:bg-primary-fill-pressed print:hidden"
           >
             메일 보내기
           </a>

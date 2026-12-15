@@ -176,6 +176,37 @@ summary::-webkit-details-marker {
   tr {
     break-inside: avoid;
   }
+  /* 색 바탕에 흰 글자인 곳(스토어 단추·추천 구독 칸·체험 칸). 인쇄 기본값(배경 그래픽 끔)이면 바탕만 빠지고
+     흰 글자가 흐리게 남아 읽히지 않는다 — 이곳만 바탕색을 그대로 찍는다. */
+  [data-pick],
+  [data-print-color] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* 고대비(Windows forced-colors): 바탕과 그림자가 빠져 단추·입력칸 경계가 사라지고, 고른 칩도 안 보인다.
+   단추·입력칸엔 테두리를, 고른 상태(aria-pressed·aria-selected)엔 강조색을 준다. 카드는 각 요소의 forced-colors:border로. */
+@media (forced-colors: active) {
+  button,
+  input,
+  select,
+  textarea {
+    border: 1px solid ButtonBorder;
+  }
+  [aria-pressed="true"],
+  [aria-selected="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  /* 지금 페이지·단계·절(메뉴, 도움말 목차, 약관 목차·판 목록)은 색으로만 구분돼 고대비에선 굵기만 남는다. 밑줄을 더한다. */
+  [aria-current]:not([aria-current="false"]) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

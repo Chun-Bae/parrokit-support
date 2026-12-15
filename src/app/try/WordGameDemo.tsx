@@ -137,7 +137,7 @@ function Result({ big, label, note, cheer, onAgain }: { big: string; label: stri
       {note ? <p className="mt-4 text-sm text-text-2">{note}</p> : null}
       <button
         onClick={onAgain}
-        className="mt-6 rounded-full bg-primary-fill px-6 py-3 font-semibold text-white hover:bg-primary-fill-pressed"
+        data-print-color="" className="mt-6 rounded-full bg-primary-fill px-6 py-3 font-semibold text-white hover:bg-primary-fill-pressed"
       >
         다시 하기
       </button>
@@ -260,7 +260,7 @@ function ChoiceGame({ game, onExit }: { game: ChoiceId; onExit: () => void }) {
               </span>
             </p>
             {/* 보기 단추가 비활성으로 바뀌면 초점이 사라지므로 '다음'으로 옮긴다. */}
-            <button autoFocus onClick={next} className="shrink-0 rounded-full bg-foreground px-5 py-2.5 font-semibold text-background">
+            <button autoFocus onClick={next} data-print-color="" className="shrink-0 rounded-full bg-foreground px-5 py-2.5 font-semibold text-background">
               다음
             </button>
           </div>
@@ -435,7 +435,7 @@ function TypingGame({ game, onExit }: { game: TypingId; onExit: () => void }) {
         <button
           type="submit"
           disabled={checked === null && !typed.trim()}
-          className="shrink-0 rounded-2xl bg-foreground px-5 font-semibold text-background disabled:opacity-40"
+          data-print-color="" className="shrink-0 rounded-2xl bg-foreground px-5 font-semibold text-background disabled:opacity-40"
         >
           {checked === null ? "확인" : "다음"}
         </button>

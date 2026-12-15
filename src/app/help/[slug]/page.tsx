@@ -90,7 +90,7 @@ export default async function HelpDocPage({ params }: { params: Promise<{ slug: 
             {doc.steps.map((s, i) => (
               <li key={s.image + i} id={`step-${i + 1}`} className="grid scroll-mt-6 grid-cols-[2.5rem_minmax(0,1fr)] gap-4 sm:gap-6 print:break-inside-avoid">
                 <div className="relative flex justify-center">
-                  <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-primary-fill text-sm font-bold text-white">
+                  <span data-print-color="" className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-primary-fill text-sm font-bold text-white forced-colors:border">
                     {i + 1}
                   </span>
                   {i < last ? (

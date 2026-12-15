@@ -15,7 +15,7 @@ function DocCard({ d, big = false, eager = false }: { d: HelpDoc; big?: boolean;
   return (
     <Link
       href={`/help/${d.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl bg-surface transition-shadow hover:shadow-[0_18px_40px_-24px_rgba(0,100,255,0.45)]"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl bg-surface transition-shadow forced-colors:border hover:shadow-[0_18px_40px_-24px_rgba(0,100,255,0.45)]"
     >
       <div className={`relative overflow-hidden bg-gradient-to-b from-primary-soft to-surface ${big ? "h-60" : "h-44"}`}>
         <div className={`absolute top-6 -bottom-4 ${big ? "inset-x-[22%] lg:inset-x-[32%]" : "inset-x-[22%]"} overflow-hidden rounded-t-[1.6rem] border-[5px] border-b-0 border-[#0b0c0e] bg-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:-translate-y-1.5`}>

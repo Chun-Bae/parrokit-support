@@ -122,9 +122,9 @@ function TierCard({ t }: { t: Tier }) {
   return (
     <div
       data-pick={t.pick ? "" : undefined}
-      className={`relative flex flex-col rounded-3xl p-6 ${
+      className={`relative flex flex-col rounded-3xl p-6 print:break-inside-avoid forced-colors:border ${
         t.pick
-          ? "bg-gradient-to-b from-[#0060f0] to-[#0042b8] text-white shadow-[0_24px_60px_-20px_rgba(0,100,255,0.6)] lg:-my-4 lg:py-10"
+          ? "bg-gradient-to-b from-[#0060f0] to-[#0042b8] text-white shadow-[0_24px_60px_-20px_rgba(0,100,255,0.6)] lg:-my-4 lg:py-10 forced-colors:border-[3px]"
           : paid
             ? "bg-background shadow-[0_1px_2px_rgba(17,20,24,0.04),0_10px_30px_-16px_rgba(17,20,24,0.18)]"
             : "bg-background/50"
@@ -298,7 +298,7 @@ export default function Home() {
             </Link>
             {/* 앵무새 자리: 폰 폭에선 글 아래(pb), sm부터 글 옆(pr). 앵무새 크기·옆 여백은 px로 둬서
                 글자를 크게 키워도 같이 커져 글 칸을 밀어내지 않는다. */}
-            <Link href="/try" className="group relative overflow-hidden rounded-[2rem] bg-primary-fill p-8 pb-28 text-white sm:pb-8 sm:pr-[176px]">
+            <Link href="/try" data-print-color="" className="group relative overflow-hidden rounded-[2rem] bg-primary-fill p-8 pb-28 text-white sm:pb-8 sm:pr-[176px]">
               <Image
                 src="/parrot.webp"
                 alt=""

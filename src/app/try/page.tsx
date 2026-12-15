@@ -43,7 +43,7 @@ export default function TryPage() {
           </section>
         </div>
 
-        <section className="mt-20 rounded-3xl bg-surface p-8 text-center">
+        <section className="mt-20 rounded-3xl bg-surface p-8 text-center forced-colors:border">
           <h2 className="text-xl font-bold">내 영상으로 해 보고 싶다면</h2>
           <StoreButtons className="mt-5 justify-center" />
         </section>
